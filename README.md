@@ -1,6 +1,6 @@
 # k-etl-sink
 
-K0743 · 输出连接器 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0743 · 输出连接器 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 幂等 ETL 输出连接器，按检查点序号去重重放批次，仅提交 checkpoint+1 的新批次，跳号失败保留最后确认位置。
 
@@ -11,7 +11,7 @@ K0743 · 输出连接器 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import etl_sink;`：
 
 ```sh
-k add kense-labs/k-etl-sink --version "^0.1.0"
+k add kense-labs/k-etl-sink --version "^0.1.1"
 k lock
 k audit
 ```
