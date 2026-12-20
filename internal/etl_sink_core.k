@@ -1,4 +1,4 @@
-namespace core;
+namespace etl_sink_core;
 
 import std;
 

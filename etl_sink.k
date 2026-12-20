@@ -1,7 +1,7 @@
 namespace etl_sink;
 
 import std;
-import .internal.core;
+import .internal.etl_sink_core;
 
 struct SinkState {
     checkpoint: i64 = 0,
@@ -29,7 +29,7 @@ fn write_batch(s: SinkState&, batch_id: i64, rows: i64) -> WriteReport {
     if batch_id <= s.checkpoint {
         return WriteReport { ok: true, rc: 0, replayed: true, checkpoint: s.checkpoint, written: 0 };
     }
-    if !core::is_next_batch(s.checkpoint, batch_id) {
+    if !etl_sink_core::is_next_batch(s.checkpoint, batch_id) {
         return WriteReport { ok: false, rc: 2, replayed: false, checkpoint: s.checkpoint, written: 0 };
     }
     s.checkpoint = batch_id;
