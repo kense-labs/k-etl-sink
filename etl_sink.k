@@ -16,13 +16,13 @@ struct WriteReport {
     written:    i64  = 0,
 }
 
-fn sink_diagnostic(rc: i64) -> const u8[:] {
+inline fn sink_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid batch id or row count"; }
     return "batch sequence gap preserves last checkpoint";
 }
 
-fn write_batch(s: SinkState&, batch_id: i64, rows: i64) -> WriteReport {
+inline fn write_batch(s: SinkState&, batch_id: i64, rows: i64) -> WriteReport {
     if batch_id <= 0 || rows <= 0 {
         return WriteReport { ok: false, rc: 1, replayed: false, checkpoint: s.checkpoint, written: 0 };
     }
